@@ -28,53 +28,108 @@ function App() {
     };
 
     return (
-        <div style={{ padding: 30, fontFamily: "Arial" }}>
-            <h2>API Validation Tester</h2>
+        <div style={styles.container}>
+            <div style={styles.card}>
+                <h1 style={styles.title}>API Validation Tester</h1>
+                <p style={styles.subtitle}>
+                    Enter your email and API endpoint to test your deployment.
+                </p>
 
-            <form onSubmit={handleTest}>
-                <div>
-                    <label>Email:</label>
-                    <br />
+                <form onSubmit={handleTest} style={styles.form}>
                     <input
                         type="email"
+                        placeholder="Email Address"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        style={{ width: 300 }}
+                        style={styles.input}
                     />
-                </div>
 
-                <br />
-
-                <div>
-                    <label>API Endpoint URL:</label>
-                    <br />
                     <input
                         type="text"
+                        placeholder="API Endpoint URL"
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                         required
-                        style={{ width: 300 }}
+                        style={styles.input}
                     />
-                </div>
 
-                <br />
+                    <button type="submit" disabled={loading} style={styles.button}>
+                        {loading ? "Testing..." : "Test Endpoint"}
+                    </button>
+                </form>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Testing..." : "Test Endpoint"}
-                </button>
-            </form>
-
-            <br />
-
-            {response && (
-                <div>
-                    <h3>Response:</h3>
-                    <pre>{response}</pre>
-                </div>
-            )}
+                {response && (
+                    <div style={styles.responseBox}>
+                        <h3>Response</h3>
+                        <pre style={styles.pre}>{response}</pre>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }
+
+const styles = {
+    container: {
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "linear-gradient(135deg, #667eea, #764ba2)",
+        fontFamily: "Arial, sans-serif",
+        padding: 20,
+    },
+    card: {
+        background: "white",
+        padding: 40,
+        borderRadius: 12,
+        width: "100%",
+        maxWidth: 500,
+        boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
+    },
+    title: {
+        marginBottom: 10,
+        textAlign: "center",
+    },
+    subtitle: {
+        textAlign: "center",
+        fontSize: 14,
+        color: "#666",
+        marginBottom: 30,
+    },
+    form: {
+        display: "flex",
+        flexDirection: "column",
+        gap: 15,
+    },
+    input: {
+        padding: 12,
+        borderRadius: 6,
+        border: "1px solid #ccc",
+        fontSize: 14,
+    },
+    button: {
+        padding: 12,
+        borderRadius: 6,
+        border: "none",
+        backgroundColor: "#667eea",
+        color: "white",
+        fontWeight: "bold",
+        cursor: "pointer",
+    },
+    responseBox: {
+        marginTop: 25,
+        background: "#f4f4f4",
+        padding: 15,
+        borderRadius: 8,
+        maxHeight: 200,
+        overflowY: "auto",
+    },
+    pre: {
+        margin: 0,
+        fontSize: 12,
+    },
+};
 
 export default App;
